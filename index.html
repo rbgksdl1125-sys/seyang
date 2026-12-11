@@ -95,6 +95,10 @@
         <i data-lucide="users" class="w-4 h-4"></i>
         <span>모임 일정 & 정산</span>
       </button>
+      <button type="button" data-tab="swing" class="main-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="video" class="w-4 h-4"></i>
+        <span>스윙 체크</span>
+      </button>
     </div>
   </header>
 
@@ -105,7 +109,7 @@
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500">
-            <span>등록 구장</span>
+            <span>등록 구장 (야외)</span>
             <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i>
           </div>
           <div class="mt-2 flex items-baseline gap-1.5">
@@ -203,6 +207,20 @@
         </div>
 
         <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">구장 종류</label>
+            <button id="btn-add-screen" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100">
+              <i data-lucide="plus" class="w-3 h-3"></i><span>스크린 연습장 직접 등록</span>
+            </button>
+          </div>
+          <div id="kind-pills" class="flex flex-wrap gap-1.5"></div>
+          <p id="screen-hint" class="hidden mt-2 text-[11px] leading-relaxed text-sky-800 bg-sky-50 border border-sky-100 rounded-lg px-3 py-2">
+            지금은 <strong>울산</strong> 지역만 등록되어 있어요. 다른 지역은 위의 "직접 등록"으로 추가할 수 있고, 내 핸드폰에만 저장돼요. 개인 운영 매장은 요금·시간·영업 여부가 자주 바뀌니 방문 전 전화로 확인하세요.
+            (울산 남구에도 열 예정이라는 보도가 2025년 1월에 있었지만 개점은 확인하지 못했어요.)
+          </p>
+        </div>
+
+        <div>
           <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">전국 시·도별 보기 (17개 시·도)</label>
           <div id="region-pills" class="flex sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
         </div>
@@ -268,6 +286,7 @@
         <div class="flex items-center gap-3 text-xs text-slate-500">
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>정상 운영일</span>
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>정기 휴장일</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>스크린(실내)</span>
         </div>
       </div>
 
@@ -304,6 +323,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <select id="sc-course" class="sm:col-span-2 px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white"></select>
             <input id="sc-date" type="date" class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white" />
+            <input id="sc-course-custom" type="text" maxlength="40" placeholder="구장 이름을 직접 입력하세요 (예: ○○ 파크골프장)" class="hidden sm:col-span-3 px-3 py-2 text-sm border border-sky-300 rounded-lg bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -352,6 +372,7 @@
 
           <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
             <button id="btn-sc-reset" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">초기화</button>
+            <button id="btn-sc-card" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100">결과 카드 이미지</button>
             <button id="btn-sc-share" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">점수 공유</button>
             <button id="btn-sc-save" type="button" class="px-5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">라운딩 기록 저장</button>
           </div>
@@ -376,6 +397,35 @@
       <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
+            <h2 class="text-base font-bold text-slate-900">거리 재기 (GPS)</h2>
+            <p class="text-xs text-slate-500">공 친 자리와 멈춘 자리를 각각 눌러 거리를 재요. 하늘이 트인 곳에서 정확해요.</p>
+          </div>
+          <i data-lucide="locate-fixed" class="w-5 h-5 text-sky-600"></i>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button id="gps-start" type="button" class="px-3 py-3 rounded-xl text-sm font-bold bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-50">① 여기서 시작</button>
+          <button id="gps-end" type="button" disabled class="px-3 py-3 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40">② 여기서 끝</button>
+          <button id="gps-reset" type="button" class="px-3 py-3 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">다시 재기</button>
+        </div>
+        <div id="gps-status" class="text-xs text-slate-500 min-h-[1.25rem]">공이 있는 자리에 서서 "여기서 시작"을 눌러 주세요.</div>
+        <div id="gps-result" class="hidden rounded-xl border border-sky-100 bg-sky-50 p-4 text-center space-y-1">
+          <div class="text-[11px] text-sky-700">측정 거리</div>
+          <div id="gps-dist" class="text-4xl font-bold text-sky-900">-</div>
+          <div id="gps-acc" class="text-[11px] text-slate-500"></div>
+          <div id="gps-warn" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1"></div>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <select id="gps-tag" class="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-white"></select>
+            <input id="gps-hole" type="number" min="1" max="18" inputmode="numeric" placeholder="홀 번호(선택)" class="w-28 px-2 py-1.5 text-xs border border-slate-200 rounded-lg" />
+            <button id="gps-save" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800">기록 저장</button>
+          </div>
+        </div>
+        <div id="gps-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="gps-history" class="space-y-1.5"></div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">휴대폰 GPS는 보통 3~10m 정도 틀릴 수 있어요. 짧은 거리(퍼팅 등)는 오차가 커서 참고용으로만 보세요. 위치 정보는 거리 계산에만 쓰고 저장하거나 보내지 않아요.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
             <h2 class="text-base font-bold text-slate-900">내 기록 통계</h2>
             <p class="text-xs text-slate-500">저장한 라운딩으로 실력 변화를 보여드려요.</p>
           </div>
@@ -384,6 +434,7 @@
         <div id="stats-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         <div id="stats-chart-wrap" class="relative h-56 hidden"><canvas id="stats-chart"></canvas></div>
         <div id="stats-courses" class="space-y-2"></div>
+        <div id="stats-extra" class="space-y-4"></div>
       </div>
     </div>
 
@@ -471,11 +522,111 @@
         </div>
       </div>
     </div>
+
+    <!-- TAB 5: SWING CHECK -->
+    <div id="tab-swing" class="hidden space-y-5">
+      <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">스윙 체크</h2>
+          <p class="text-xs text-slate-500 mt-0.5">영상을 느리게 돌려 보고, 기본 자세 체크리스트로 스스로 점검해요. 기록은 이 핸드폰에만 저장돼요.</p>
+        </div>
+        <details class="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-lg px-3 py-2">
+          <summary class="font-semibold text-slate-700 cursor-pointer">촬영 방법 (눌러서 보기)</summary>
+          <ul class="list-disc pl-4 mt-2 space-y-1 leading-relaxed">
+            <li>핸드폰을 삼각대나 가방에 기대 <strong>고정</strong>하세요. 가슴 높이 정도가 좋아요.</li>
+            <li><strong>정면</strong>(나를 마주 봄)과 <strong>측면</strong>(공을 보내는 방향의 옆) 두 방향을 각각 찍어요.</li>
+            <li>머리부터 발끝, 클럽 헤드까지 다 나오게 찍고, 10초 안팎이면 충분해요.</li>
+            <li>밝은 곳에서, 가능하면 슬로모션으로 찍으면 더 잘 보여요.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">영상 비교 보기</h3>
+          <span class="text-[11px] text-slate-400">영상은 저장되지 않고 이 화면에서만 열려요</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-600">A · 이번 스윙</div>
+            <label class="block text-xs text-sky-700 font-semibold cursor-pointer border border-dashed border-sky-300 bg-sky-50 rounded-lg px-3 py-2 text-center hover:bg-sky-100">
+              영상·사진 고르기
+              <input id="sw-file-a" type="file" accept="video/*,image/*" class="hidden" />
+            </label>
+            <div id="sw-view-a" class="rounded-lg bg-slate-900 min-h-[160px] flex items-center justify-center text-slate-400 text-xs overflow-hidden">영상을 골라 주세요</div>
+            <button type="button" data-sw-grab="a" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50">지금 장면 사진으로 저장</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-600">B · 비교용 (예: 지난번 스윙, 잘 맞은 스윙)</div>
+            <label class="block text-xs text-sky-700 font-semibold cursor-pointer border border-dashed border-sky-300 bg-sky-50 rounded-lg px-3 py-2 text-center hover:bg-sky-100">
+              영상·사진 고르기
+              <input id="sw-file-b" type="file" accept="video/*,image/*" class="hidden" />
+            </label>
+            <div id="sw-view-b" class="rounded-lg bg-slate-900 min-h-[160px] flex items-center justify-center text-slate-400 text-xs overflow-hidden">영상을 골라 주세요</div>
+            <button type="button" data-sw-grab="b" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50">지금 장면 사진으로 저장</button>
+          </div>
+        </div>
+        <div class="space-y-2 pt-1">
+          <input id="sw-seek" type="range" min="0" max="1000" value="0" class="w-full accent-emerald-600" aria-label="재생 위치" />
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <button type="button" id="sw-home" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">⏮ 처음</button>
+            <button type="button" id="sw-back" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">◀ 한 프레임</button>
+            <button type="button" id="sw-play" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">▶ 재생</button>
+            <button type="button" id="sw-fwd" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">한 프레임 ▶</button>
+          </div>
+          <div class="flex items-center justify-center gap-1.5 text-xs">
+            <span class="text-slate-500">속도</span>
+            <button type="button" data-sw-rate="0.25" class="sw-rate px-2.5 py-1 rounded-full border border-slate-200 font-semibold">0.25배</button>
+            <button type="button" data-sw-rate="0.5" class="sw-rate px-2.5 py-1 rounded-full border border-slate-200 font-semibold">0.5배</button>
+            <button type="button" data-sw-rate="1" class="sw-rate px-2.5 py-1 rounded-full border border-slate-200 font-semibold">1배</button>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">A·B를 함께 재생하면 두 스윙의 템포와 자세를 나란히 비교할 수 있어요.</p>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">자세 체크리스트</h3>
+            <p class="text-[11px] text-slate-500">영상을 보며 항목마다 골라 주세요. 일반적인 기본 자세 기준이고, 정확한 진단은 코치에게 받아 보세요.</p>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">오늘 점수</div>
+            <div id="sw-score" class="text-xl font-bold text-emerald-700">-</div>
+          </div>
+        </div>
+        <div id="sw-checklist" class="space-y-4"></div>
+        <label class="block text-xs font-semibold text-slate-600">메모
+          <textarea id="sw-memo" rows="2" maxlength="200" placeholder="예: 측면 영상, 오전 연습, 7번 홀 거리 맞추기 연습" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="sw-save" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">이 체크 저장</button>
+          <button type="button" id="sw-copy" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">요약 복사 (코치·Claude에게 보여주기)</button>
+          <button type="button" id="sw-reset" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-500 hover:bg-slate-50">다시 체크</button>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">점수 추이 · 이번 달 연습 과제</h3>
+          <p class="text-[11px] text-slate-500">저장한 체크로 자주 걸리는 항목을 뽑아 연습 과제를 드려요.</p>
+        </div>
+        <div id="sw-insight" class="space-y-3"></div>
+      </section>
+
+      <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">지난 체크 기록</h3>
+          <span id="sw-hist-count" class="text-xs text-slate-400">0회</span>
+        </div>
+        <div id="sw-history" class="space-y-2"></div>
+      </section>
+    </div>
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe shadow-lg">
-    <div class="grid grid-cols-4 h-16">
+    <div class="grid grid-cols-5 h-16">
       <button type="button" data-tab="directory" class="main-tab flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-emerald-700 border-t-2 border-emerald-600">
         <i data-lucide="map-pinned" class="w-5 h-5"></i>
         <span>구장·지도</span>
@@ -492,10 +643,88 @@
         <i data-lucide="users" class="w-5 h-5"></i>
         <span>모임</span>
       </button>
+      <button type="button" data-tab="swing" class="main-tab flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent">
+        <i data-lucide="video" class="w-5 h-5"></i>
+        <span>스윙체크</span>
+      </button>
     </div>
   </nav>
 
   <!-- Course Detail Modal -->
+  <!-- Result card modal -->
+  <div id="card-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-xl border border-slate-200 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">결과 카드 이미지</h2>
+        <button type="button" id="card-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <canvas id="card-canvas" class="w-full h-auto rounded-xl border border-slate-200 bg-slate-100"></canvas>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <label class="font-semibold text-slate-600">색
+          <select id="card-theme" class="mt-1 w-full px-2 py-2 border border-slate-200 rounded-lg bg-white"><option value="green">초록</option><option value="blue">파랑</option><option value="dark">어두운 색</option></select>
+        </label>
+        <label class="font-semibold text-slate-600">크기
+          <select id="card-size" class="mt-1 w-full px-2 py-2 border border-slate-200 rounded-lg bg-white"><option value="tall">세로형 (4:5)</option><option value="square">정사각형</option></select>
+        </label>
+      </div>
+      <label class="flex items-center gap-2 text-xs text-slate-600"><input id="card-hide" type="checkbox" class="accent-emerald-600" /> 동반자 이름 가리기 (동반자 1, 2, 3으로 표시)</label>
+      <div class="flex gap-2">
+        <button type="button" id="card-share" class="flex-1 px-3 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">공유하기</button>
+        <button type="button" id="card-save" class="flex-1 px-3 py-2.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">이미지 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen practice add modal -->
+  <div id="screen-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <form id="screen-form" class="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200 p-5 space-y-3" autocomplete="off">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">스크린 연습장 직접 등록</h2>
+          <p class="text-xs text-slate-500 mt-0.5">내 핸드폰에만 저장돼요. 아는 만큼만 적어도 됩니다.</p>
+        </div>
+        <button type="button" id="screen-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <label class="block text-xs font-semibold text-slate-600">매장 이름 *
+        <input id="sf-name" required maxlength="40" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="예: OO 스크린파크골프" />
+      </label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="block text-xs font-semibold text-slate-600">시·도 *
+          <select id="sf-region" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">시·군·구
+          <input id="sf-city" maxlength="20" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="예: 남구" />
+        </label>
+      </div>
+      <label class="block text-xs font-semibold text-slate-600">주소
+        <input id="sf-address" maxlength="100" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="block text-xs font-semibold text-slate-600">영업시간
+          <input id="sf-hours" maxlength="60" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="예: 10:00 ~ 22:00" />
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">타석 수
+          <input id="sf-tees" type="number" min="1" max="99" inputmode="numeric" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="block text-xs font-semibold text-slate-600">요금
+          <input id="sf-fee" maxlength="80" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="예: 18홀 9,000원" />
+        </label>
+        <label class="block text-xs font-semibold text-slate-600">전화번호
+          <input id="sf-phone" type="tel" maxlength="30" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="052-000-0000" />
+        </label>
+      </div>
+      <label class="block text-xs font-semibold text-slate-600">메모 (예약 방법·주차 등)
+        <input id="sf-rule" maxlength="120" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </label>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="screen-form-cancel" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">취소</button>
+        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-600 text-white hover:bg-sky-700">등록</button>
+      </div>
+    </form>
+  </div>
+
   <div id="course-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl border border-slate-200">
       <div id="course-modal-content"></div>
@@ -614,6 +843,154 @@
       { id: 'jeju-gangchanghak', name: '서귀포 강창학 파크골프장', region: '제주', city: '서귀포시', lat: 33.2550, lon: 126.5050, address: '제주특별자치도 서귀포시 강정동 1353', holes: 18, hours: '08:00 ~ 18:00', closedDay: 5, closedText: '매주 금요일 휴장', method: 'onsite', methodLabel: '현장 선착순', rule: '선착순 무료 입장 (금요일 정기 휴장)', fee: '무료', phone: '064-760-3611', reserveUrl: 'https://www.eshare.go.kr', mapUrl: 'https://maps.google.com/maps?cid=15796200295623605198' }
     ];
 
+
+    // ---- 스크린 파크골프 연습장 (실내) ----------------------------------
+    function naverMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+    const SCREEN_AS_OF = '2026-12-11';
+    const SCREEN_COURSES = [
+      {
+        id: 'screen-ulsan-jungu', kind: 'screen', name: '스크린파크골프 울산점 (중구 성남동)', region: '울산', city: '중구',
+        lat: 35.5538, lon: 129.3188, pinApprox: true,
+        address: '울산광역시 중구 성남동 (젊음의2거리 11, 건물 3층)', holes: 0, tees: 14,
+        hours: '미확인 (전화로 확인)', closedDay: null, closedText: '휴무일 미확인',
+        method: 'phone', methodLabel: '예약 방식 미확인 (업체에 문의)',
+        rule: '2024년 11월 개장 · 울산 매장 중 가장 큰 곳(14타석)으로 보도',
+        fee: '18홀 9,000원 · 9홀 5,000원 · 채 대여 2,000원 (2025-01 보도 기준)',
+        phone: '미확인', mapUrl: naverMapUrl('울산 중구 성남동 스크린파크골프'), reserveUrl: '',
+        operator: '민간 매장 (업체명 미확인)', verify: '보도 기준 · 시간·전화 미확인', asOf: SCREEN_AS_OF,
+        notice: '민간 매장이라 요금·시간·영업 여부가 바뀔 수 있어요. 자료는 2025년 1월 보도 기준이라 방문 전 전화로 꼭 확인하세요.',
+        src: [{ t: '울산매일 · 울산에도 스크린파크골프장 (2025-01)', u: 'https://www.iusm.co.kr/news/articleView.html?idxno=1048637' }]
+      },
+      {
+        id: 'screen-ulsan-bukgu-sangan', kind: 'screen', name: '스크린파크골프 북구점 (상안동)', region: '울산', city: '북구',
+        lat: null, lon: null,
+        address: '울산광역시 북구 상안동 (상세 주소 미확인)', holes: 0, tees: 7,
+        hours: '미확인 (전화로 확인)', closedDay: null, closedText: '휴무일 미확인',
+        method: 'phone', methodLabel: '예약 방식 미확인 (업체에 문의)',
+        rule: '7타석으로 보도 · 정확한 위치는 확인하지 못했어요',
+        fee: '18홀 9,000원 · 9홀 5,000원 · 채 대여 2,000원 (2025-01 보도 기준, 지점별 확인 필요)',
+        phone: '미확인', mapUrl: naverMapUrl('울산 북구 상안동 스크린파크골프'), reserveUrl: '',
+        operator: '민간 매장 (업체명 미확인)', verify: '보도 기준 · 위치·시간·전화 미확인', asOf: SCREEN_AS_OF,
+        notice: '민간 매장이라 요금·시간·영업 여부가 바뀔 수 있어요. 2025년 1월 보도에 동 이름만 나와 있어 정확한 주소는 확인되지 않았어요.',
+        src: [{ t: '울산매일 · 울산에도 스크린파크골프장 (2025-01)', u: 'https://www.iusm.co.kr/news/articleView.html?idxno=1048637' }]
+      },
+      {
+        id: 'screen-ulsan-bukgu-jinjang', kind: 'screen', name: '스크린파크골프 진장점 (북구 진장동)', region: '울산', city: '북구',
+        lat: null, lon: null,
+        address: '울산광역시 북구 진장동 (상세 주소 미확인)', holes: 0, tees: 6,
+        hours: '미확인 (전화로 확인)', closedDay: null, closedText: '휴무일 미확인',
+        method: 'phone', methodLabel: '예약 방식 미확인 (업체에 문의)',
+        rule: '6타석으로 보도 · 정확한 위치는 확인하지 못했어요',
+        fee: '18홀 9,000원 · 9홀 5,000원 · 채 대여 2,000원 (2025-01 보도 기준, 지점별 확인 필요)',
+        phone: '미확인', mapUrl: naverMapUrl('울산 북구 진장동 스크린파크골프'), reserveUrl: '',
+        operator: '민간 매장 (업체명 미확인)', verify: '보도 기준 · 위치·시간·전화 미확인', asOf: SCREEN_AS_OF,
+        notice: '민간 매장이라 요금·시간·영업 여부가 바뀔 수 있어요. 2025년 1월 보도에 동 이름만 나와 있어 정확한 주소는 확인되지 않았어요.',
+        src: [{ t: '울산매일 · 울산에도 스크린파크골프장 (2025-01)', u: 'https://www.iusm.co.kr/news/articleView.html?idxno=1048637' }]
+      },
+      {
+        id: 'screen-ulsan-ulju-public', kind: 'screen', name: '울주군 공공 스크린파크골프장', region: '울산', city: '울주군',
+        lat: null, lon: null,
+        address: '울산광역시 울주군 범서읍 중부종합복지타운 지하', holes: 0, tees: 4,
+        hours: '미확인 (문의 필요)', closedDay: null, closedText: '휴무일 미확인',
+        method: 'reserve', methodLabel: '예약제 (신청 방법 미확인)',
+        rule: '2025년 4월 개장 · 어르신 전용 2타석, 장애인 전용 2타석으로 보도 (일반 이용 가능 여부는 확인 필요)',
+        fee: '1게임 2,000원 (2025-04 보도 기준)',
+        phone: '미확인', mapUrl: naverMapUrl('울주군 중부종합복지타운 스크린파크골프'), reserveUrl: '',
+        operator: '울주군시설관리공단', verify: '보도 기준 · 시간·전화·예약 방법 미확인', asOf: SCREEN_AS_OF,
+        notice: '공공 시설이지만 자료는 2025년 4월 보도 기준이에요. 이용 대상·운영시간·예약 방법은 확인되지 않았으니 울주군시설관리공단에 문의하세요.',
+        src: [{ t: '서울신문 · 울산, 공공 스크린파크골프장 문 열었다 (2025-04)', u: 'https://go.seoul.co.kr/news/newsView.php?id=20250424024009' }]
+      }
+    ];
+
+    function cleanScreen(o) {
+      if (!o || typeof o !== 'object') return null;
+      const str = (v, n) => String(v == null ? '' : v).slice(0, n).trim();
+      const name = str(o.name, 40);
+      if (!name) return null;
+      const region = (REGIONS.includes(o.region) && o.region !== '전체') ? o.region : null;
+      if (!region) return null;
+      const t = Math.round(Number(o.tees));
+      const id = /^custom-[a-z0-9]{4,24}$/.test(String(o.id)) ? String(o.id) : 'custom-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const added = /^\d{4}-\d{2}-\d{2}$/.test(String(o.added)) ? String(o.added) : toISO(TODAY);
+      return {
+        id, kind: 'screen', custom: true, name, region, city: str(o.city, 20),
+        lat: null, lon: null, address: str(o.address, 100) || '주소 미기재', holes: 0,
+        tees: (t > 0 && t <= 99) ? t : null,
+        hours: str(o.hours, 60) || '미확인 (전화로 확인)', closedDay: null, closedText: '휴무일 미확인',
+        method: 'phone', methodLabel: '직접 등록 (예약은 업체에 문의)',
+        rule: str(o.rule, 120) || '직접 등록한 정보', fee: str(o.fee, 80) || '미확인',
+        phone: str(o.phone, 30) || '미확인',
+        mapUrl: naverMapUrl(region + ' ' + name), reserveUrl: '',
+        operator: '직접 등록', verify: '직접 등록 · 현장 확인 필요', added, asOf: added,
+        notice: '내가 직접 등록한 정보예요. 등록일 ' + added + '. 바뀌었을 수 있으니 방문 전 확인하세요.',
+        src: []
+      };
+    }
+    function loadCustomScreens() {
+      const raw = loadStorage('pg_custom_screens', []);
+      return Array.isArray(raw) ? raw.map(cleanScreen).filter(Boolean).slice(0, 50) : [];
+    }
+    function saveCustomScreens() {
+      saveStorage('pg_custom_screens', state.courses.filter(c => c.custom));
+    }
+    const isScreen = c => c && c.kind === 'screen';
+
+    // ---- 구장 정보 대조 결과 (2026-12-11) -----------------------------
+    // ver: official(공식 자료로 확인) / ref(블로그·기사 등 참고 자료) / doubt(공식 자료에서 확인 안 됨) / none(근거 못 찾음)
+    const FIX_AS_OF = '2026-12-11';
+    const COURSE_FIX = {
+      'seoul-jamsil': { ver: 'official', closedText: '4~11월 운영 · 매주 월요일 휴장', fee: '평일 4,000원 / 2시간 (2024년 서울시 자료)', verNote: '서울시 자료와 예약일·홀 수·시간·전화가 일치해요. 요금은 2024년 자료예요.' },
+      'seoul-worldcup': { ver: 'official', holes: 36, hours: '하절기 08:10 ~ 17:40 / 춘·추절기 09:00 ~ 17:10', fee: '성인 18홀 4,000원 (65세 이상 등 50% 할인)', phone: '02-304-3216 (우천 문의)', verNote: '서울시 안내 기준으로 고쳤어요. 제2구장이 2026-09-01에 열려 36홀이에요.' },
+      'seoul-yeouido': { ver: 'doubt', phone: '02-3780-0561 (한강공원 안내센터)', verNote: '서울시 한강공원 공식 페이지에서 여의도 파크골프장 정보를 찾지 못했어요. 이 전화는 구장이 아니라 안내센터 번호예요. 방문 전 꼭 확인하세요.' },
+      'seoul-yeongdeungpo': { ver: 'ref', address: '서울특별시 영등포구 양평동 33-3 일대', verNote: '보도(서울신문)에서 36홀 정식 운영(2026-09)과 주소 "양평동 33-3 일대"를 확인했어요. 요금·예약 방식은 찾지 못했어요.' },
+      'incheon-seonhak': { ver: 'ref', verNote: '참고 자료(블로그)에는 9홀·4~12월 운영·평일 5,000원, 인천시체육회 사이트에서 매주 월 14:00 예약이라고 나와요. 앱과 달라 확인이 필요해요.' },
+      'incheon-songdo': { ver: 'ref', phone: '032-456-5501~2', verNote: '앱의 전화(032-850-0000)는 맞지 않아 참고 자료의 번호로 바꿨어요. 5~9월 08:00~19:00(그 외 ~18:00), 1~3월 겨울 휴장, 성인 2,200원/2시간으로 나와요. 인천시민은 온라인, 외지인은 현장 번호표예요.' },
+      'gyeonggi-yangpyeong': { ver: 'ref', verNote: '참고 자료에는 예약이 "이용일 1주일 전부터 전화·카톡, 최소 인원 없음"으로 나와요. 앱의 "매주 월 10:00·최소 3인"과 달라요. 주소는 교평리 419번지 일원으로도 표기돼요.' },
+      'gyeonggi-yongin': { ver: 'ref', verNote: '참고 자료에는 아르피아(수지구)·포곡(처인구) 각 9홀, 용인시민 무료, 사전예약 없이 현장 선착순, 아르피아는 화요일 휴장으로 나와요. 전화는 아르피아 031-263-6581, 포곡 031-6193-5051.' },
+      'gyeonggi-gapyeong': { ver: 'ref', verNote: '참고 자료에는 36홀, 평일 7,000원·주말 9,000원(군민 50% 감면), 타지역은 카톡으로 매주 금 13:00 예약으로 나와요.' },
+      'gyeonggi-seongnam': { ver: 'ref', verNote: '참고 자료에는 27홀(A·B·C), 성남시민 대상 현장 선착순(온라인 예약 없음), 휴장은 코스별 월 격주 월요일로 나와요.' },
+      'gangwon-hwacheon': { ver: 'ref', verNote: '참고 자료에는 인터넷 예약이 아니라 현장 선착순(20인 이상 단체만 전화 예약), 성인 5,000원으로 나와요.' },
+      'gangwon-chuncheon': { ver: 'none', verNote: '이 구장은 근거 자료를 찾지 못했어요. 방문 전 전화로 확인하세요.' },
+      'daejeon-gapcheon': { ver: 'official', address: '대전광역시 유성구 탑립동 184-4 일원(1구장) / 용산동 51-2(2구장)', phone: '1구장 042-724-3236 · 2구장 070-8822-0129', fee: '무료 (사용료 없음)', verNote: '대전시 안내 기준으로 주소·전화·요금을 고쳤어요. 관외자 예약 일정은 확인하지 못했어요.' },
+      'sejong-geumgang': { ver: 'ref', verNote: '참고 자료(2025-03 블로그)에는 일요일 휴장·06:00~19:00, 유료화(세종시민 3,000원·타지 6,000원), 전화 044-301-3334로 나와요. 시행 시점은 글마다 달라요.' },
+      'chungbuk-cheongju': { ver: 'ref', verNote: '참고 자료에는 청주시민 3,000원·타지역 5,000원, 우천 휴장, 통합예약 또는 전화(043-201-2399)로 나와요. 홀 수는 36홀/63홀로 엇갈려요.' },
+      'chungnam-cheonan': { ver: 'ref', verNote: '참고 자료에는 36홀, 화요일 휴장, 회차제, 천안시민 4,000원·타지역 8,000원, 온라인 예약만(7일 전 10:00)으로 나와요.' },
+      'daegu-gangbyeon': { ver: 'none', verNote: '이 구장은 근거 자료를 찾지 못했어요. 방문 전 대구시 예약 사이트나 전화로 확인하세요.' },
+      'daegu-suseong': { ver: 'ref', verNote: '참고 자료에는 수성구 36홀(+팔현 27홀), 수성구 자체 사이트에서 3일 전 09:00 예약, 월요일 휴장, 무료로 나와요.' },
+      'gyeongbuk-gumi': { ver: 'none', verNote: '이 구장은 근거 자료를 찾지 못했어요. 구미시청 체육진흥과에 확인하세요.' },
+      'gyeongbuk-pohang': { ver: 'ref', verNote: '참고 자료(2025-04)에는 포항시민 2,000원·타지역 5,000원(3시간), 시민 현장·타지역 전화 예약, 전화 054-280-9515로 나와요.' },
+      'busan-samrak': { ver: 'official', holes: 72, hours: '일출 ~ 일몰', closedText: '매주 월요일 휴장', fee: '무료', phone: '051-310-6052', rule: '주중(화~금) 부산시민 우선, 주말 누구나 이용 (부산시 안내)', verNote: '부산시 안내 기준으로 고쳤어요(72홀, 일출~일몰, 무료).' },
+      'ulsan-taehwagang': { ver: 'ref', verNote: '참고 자료에는 36홀, 2025-07부터 유료(남구민 3,000원·타지 5,000원/3시간), 전화 052-229-5433으로 나와요.' },
+      'gyeongnam-yangsan': { ver: 'ref', verNote: '참고 자료에는 18홀, 5,000원(할인 3,000원), 현장·전화·통합예약(7일 전), 전화 055-392-2821~4로 나와요.' },
+      'gyeongnam-changwon': { ver: 'ref', verNote: '2023년 기사에는 108홀 규모의 협회 회원제(입회비 11~19만 원)이고 하천법 위반 논란이 있어, 일반 이용 가능 여부가 불확실해요.' },
+      'gwangju-seobong': { ver: 'ref', verNote: '참고 자료에는 36홀, 종일 2,000원, 광산구시설관리공단 온라인 예약(매월 10·25일 06:00), 전화 062-960-9922로 나와요.' },
+      'jeonbuk-jeonju': { ver: 'official', fee: '무료 (2027년 상반기 유료화 계획)', verNote: '전주시 계획서에 2027년 상반기 사용료 조례 개정(유료화) 계획이 있어요. 18홀은 일치해요.' },
+      'jeonnam-naju': { ver: 'ref', verNote: '참고 자료에는 9홀로 나와요. 무료·월요일 휴장·현장 선착순은 일치해요.' },
+      'jeju-hoecheon': { ver: 'ref', verNote: '참고 자료에는 개인 3,000원, 휴장은 매월 1·3주 목요일, 전화 예약만으로 나와요. 전화는 064-759-8374로 나온 글도 있어요.' },
+      'jeju-gangchanghak': { ver: 'ref', verNote: '참고 자료에는 전화 064-733-0355(서귀포시 체육회), 전화 예약(최소 하루 전)과 현장 병행으로 나와요.' }
+    };
+    BASE_COURSES.forEach(c => { const f = COURSE_FIX[c.id]; if (f) Object.assign(c, f, { verAsOf: FIX_AS_OF }); });
+    const VER_META = {
+      official: { label: '공식 자료 확인', cls: 'bg-emerald-50 text-emerald-700', box: 'bg-emerald-50 border-emerald-100 text-emerald-900' },
+      ref: { label: '참고 자료 기준', cls: 'bg-amber-50 text-amber-700', box: 'bg-amber-50 border-amber-100 text-amber-900' },
+      doubt: { label: '확인 필요', cls: 'bg-rose-50 text-rose-700', box: 'bg-rose-50 border-rose-100 text-rose-900' },
+      none: { label: '근거 못 찾음', cls: 'bg-slate-100 text-slate-600', box: 'bg-slate-50 border-slate-200 text-slate-700' }
+    };
+    function verBadge(c) {
+      const m = VER_META[c.ver];
+      return m ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${m.cls}">${m.label}</span>` : '';
+    }
+    function verNote(c) {
+      const m = VER_META[c.ver];
+      if (!m || c.ver === 'official' || !c.verNote) return '';
+      return `<p class="text-[11px] ${m.box} border rounded-lg px-2.5 py-1.5 leading-relaxed line-clamp-3">${esc(c.verNote)}</p>`;
+    }
+    function verModal(c) {
+      const m = VER_META[c.ver];
+      if (!m) return '';
+      return `<div class="${m.box} border rounded-lg px-3 py-2 text-xs leading-relaxed"><strong>${m.label}</strong> · 대조일 ${esc(c.verAsOf || '')}<br>${esc(c.verNote || '')}${c.ver === 'official' ? '' : '<br><span class="opacity-80">방문 전 해당 시·구청이나 구장에 전화로 확인하세요.</span>'}</div>`;
+    }
+
     const REGIONS = ['전체', '서울', '인천', '경기', '강원', '대전', '세종', '충북', '충남', '대구', '경북', '부산', '울산', '경남', '광주', '전북', '전남', '제주'];
     const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -710,7 +1087,8 @@
 
     const state = {
       activeTab: 'directory',
-      courses: [...BASE_COURSES],
+      courses: [...BASE_COURSES, ...SCREEN_COURSES, ...loadCustomScreens()],
+      kindFilter: 'all',
       selectedDate: DATES[0].iso,
       region: '전체',
       statusFilter: 'all',
@@ -827,6 +1205,9 @@
     }
 
     async function renderWeatherBanner() {
+      const wb = document.getElementById('weather-banner');
+      if (wb) wb.style.display = state.kindFilter === 'screen' ? 'none' : '';
+      if (state.kindFilter === 'screen') return;
       const targetRegion = state.region === '전체' ? '서울' : state.region;
       const meta = REGION_COORDS[targetRegion] || REGION_COORDS['서울'];
       const prefix = state.region === '전체' ? '대표 도시(서울)' : meta.label;
@@ -872,7 +1253,7 @@
         const closed = isCourseClosed(c, state.selectedDate);
         const marker = L.circleMarker([c.lat, c.lon], {
           radius: 8,
-          fillColor: closed ? '#e11d48' : '#059669',
+          fillColor: isScreen(c) ? '#2563eb' : (closed ? '#e11d48' : '#059669'),
           color: visitCountOf(c) > 0 ? '#f59e0b' : '#ffffff',
           weight: visitCountOf(c) > 0 ? 4 : 2,
           opacity: 1,
@@ -881,7 +1262,7 @@
         marker.bindPopup(`
           <div style="min-width:170px;font-family:sans-serif;">
             <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${esc(c.name)}</div>
-            <div style="font-size:11px;color:#475569;margin-bottom:6px;">${esc(c.region)} · ${c.holes}홀 · ${closed ? '정기 휴장' : '운영일'}</div>
+            <div style="font-size:11px;color:#475569;margin-bottom:6px;">${esc(c.region)} · ${isScreen(c) ? '스크린 연습장 · 실내' : c.holes + '홀 · ' + (closed ? '정기 휴장' : '운영일')}</div>
             <div style="display:flex;gap:6px;">
               <button type="button" onclick="window.openCourseFromMap('${esc(c.id)}')" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;cursor:pointer;">상세보기</button>
               <a href="${safeUrl(c.mapUrl)}" target="_blank" rel="noopener noreferrer" style="background:#f1f5f9;color:#334155;text-decoration:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;">길찾기</a>
@@ -907,13 +1288,15 @@
       const q = state.query.trim().toLowerCase();
       let list = state.courses.filter(c => {
         if (state.region !== '전체' && c.region !== state.region) return false;
+        if (state.kindFilter === 'public' && isScreen(c)) return false;
+        if (state.kindFilter === 'screen' && !isScreen(c)) return false;
         if (state.methodFilter !== 'all' && c.method !== state.methodFilter) return false;
         if (q) {
-          const hay = `${esc(c.name)} ${esc(c.region)} ${c.city || ''} ${esc(c.address)} ${esc(c.methodLabel)}`.toLowerCase();
+          const hay = `${esc(c.name)} ${esc(c.region)} ${c.city || ''} ${esc(c.address)} ${esc(c.methodLabel)} ${isScreen(c) ? '스크린 실내 연습장' : ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (state.statusFilter === 'favorites' && !state.favorites.has(c.id)) return false;
-        if (state.statusFilter === 'open' && isCourseClosed(c, state.selectedDate)) return false;
+        if (state.statusFilter === 'open' && (isScreen(c) || isCourseClosed(c, state.selectedDate))) return false;
         if (state.statusFilter === 'large' && c.holes < 36) return false;
         if (state.statusFilter === 'visited' && visitCountOf(c) === 0) return false;
         return true;
@@ -926,6 +1309,599 @@
         })).sort((a, b) => a.distanceKm - b.distanceKm);
       }
       return list;
+    }
+
+    const SCREEN_STATUS_BADGE = '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">실내 · 날씨 무관</span>';
+    function holesBadge(c, size) {
+      if (isScreen(c)) {
+        const label = c.tees ? `스크린 · ${c.tees}타석` : '스크린 연습장';
+        return `<span class="px-2 py-0.5 rounded-md ${size} font-semibold bg-blue-50 text-blue-700">${esc(label)}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-md ${size} font-semibold bg-emerald-50 text-emerald-700">${c.holes}홀</span>`;
+    }
+    function screenVerifyBadge(c) {
+      return c.verify ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700">${esc(c.verify)}</span>` : '';
+    }
+    function screenNote(c) {
+      return `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5 leading-relaxed">${esc(c.notice || '개인 운영이라 정보가 바뀔 수 있어요.')}</p>`;
+    }
+    function screenModalInfo(c) {
+      const srcs = (c.src || []).map(x => `<li><a href="${safeUrl(x.u)}" target="_blank" rel="noopener noreferrer" class="underline text-sky-700">${esc(x.t)}</a></li>`).join('');
+      const pin = c.pinApprox ? ' · 지도 핀은 대략적인 위치예요' : (c.lat ? '' : ' · 정확한 위치를 몰라 지도 핀은 없어요');
+      return `<div class="space-y-2 text-xs">
+        <div class="bg-sky-50 border border-sky-100 rounded-lg px-3 py-2 text-sky-900"><strong>스크린 연습장 · 실내</strong> — 비·바람과 관계없이 이용할 수 있어요.${c.tees ? ` 타석 ${esc(c.tees)}개.` : ''}</div>
+        <div class="bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-amber-800 leading-relaxed">${esc(c.notice || '')}</div>
+        <div class="text-slate-500">운영: ${esc(c.operator || '미확인')} · 확인 기준일: ${esc(c.asOf || c.added || '')}${esc(pin)}</div>
+        ${srcs ? `<div><span class="text-slate-400">근거 자료</span><ul class="list-disc pl-4 mt-0.5 space-y-0.5">${srcs}</ul></div>` : ''}
+        ${c.custom ? `<button type="button" data-del-screen="${esc(c.id)}" class="text-xs font-semibold text-rose-600 underline underline-offset-2">이 연습장 삭제</button>` : ''}
+      </div>`;
+    }
+    function renderKindPills() {
+      const box = document.getElementById('kind-pills');
+      if (!box) return;
+      const nScr = state.courses.filter(isScreen).length;
+      const nPub = state.courses.length - nScr;
+      const items = [['all', `전체 (${state.courses.length})`], ['public', `야외 공공 구장 (${nPub})`], ['screen', `스크린 연습장 (${nScr})`]];
+      box.innerHTML = items.map(([k, label]) => {
+        const active = state.kindFilter === k;
+        return `<button type="button" data-kind="${k}" aria-pressed="${active}" class="kind-pill shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+          active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${label}</button>`;
+      }).join('');
+      const hint = document.getElementById('screen-hint');
+      if (hint) hint.classList.toggle('hidden', state.kindFilter !== 'screen');
+    }
+
+    function setupScreenFeature() {
+      const modal = document.getElementById('screen-modal');
+      const form = document.getElementById('screen-form');
+      const sel = document.getElementById('sf-region');
+      sel.innerHTML = REGIONS.filter(r => r !== '전체').map(r => `<option value="${esc(r)}" ${r === '울산' ? 'selected' : ''}>${esc(r)}</option>`).join('');
+      const close = () => modal.classList.add('hidden');
+
+      document.getElementById('kind-pills').addEventListener('click', e => {
+        const b = e.target.closest('[data-kind]');
+        if (!b) return;
+        state.kindFilter = b.dataset.kind;
+        renderAll();
+      });
+      document.getElementById('btn-add-screen').addEventListener('click', () => {
+        if (state.courses.filter(c => c.custom).length >= 50) { showToast('직접 등록은 최대 50곳까지 가능해요.', 'error'); return; }
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        document.getElementById('sf-name').focus();
+      });
+      document.getElementById('screen-modal-close').addEventListener('click', close);
+      document.getElementById('screen-form-cancel').addEventListener('click', close);
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const c = cleanScreen({
+          name: document.getElementById('sf-name').value, region: sel.value,
+          city: document.getElementById('sf-city').value, address: document.getElementById('sf-address').value,
+          hours: document.getElementById('sf-hours').value, tees: document.getElementById('sf-tees').value,
+          fee: document.getElementById('sf-fee').value, phone: document.getElementById('sf-phone').value,
+          rule: document.getElementById('sf-rule').value
+        });
+        if (!c) { showToast('매장 이름을 입력해 주세요.', 'error'); return; }
+        if (state.courses.some(x => x.name === c.name && x.region === c.region)) { showToast('같은 이름의 구장이 이미 있어요.', 'error'); return; }
+        state.courses.push(c);
+        saveCustomScreens();
+        populateScorecardCourses();
+        form.reset();
+        sel.value = c.region;
+        close();
+        state.kindFilter = 'screen';
+        state.region = c.region;
+        renderAll();
+        showToast('스크린 연습장을 등록했어요.');
+      });
+      document.addEventListener('click', e => {
+        const b = e.target.closest('[data-del-screen]');
+        if (!b) return;
+        const c = state.courses.find(x => x.id === b.dataset.delScreen && x.custom);
+        if (!c) return;
+        if (!window.confirm(`"${c.name}"을(를) 삭제할까요?`)) return;
+        state.courses = state.courses.filter(x => x !== c);
+        saveCustomScreens();
+        populateScorecardCourses();
+        document.getElementById('course-modal').classList.add('hidden');
+        renderAll();
+        showToast('삭제했어요.', 'info');
+      });
+    }
+
+
+    // ---- 스윙 체크 -------------------------------------------------------
+    const SWING_ITEMS = [
+      { g: '어드레스 (준비 자세)', k: 'grip', t: '그립', tip: '양손을 붙여 한 덩어리로 잡고, 손에 힘을 너무 주지 않아요.' },
+      { g: '어드레스 (준비 자세)', k: 'stance', t: '발 간격·무릎', tip: '어깨너비로 서고 무릎을 살짝 굽혀요. 상체는 허리가 아니라 고관절에서 숙여요.' },
+      { g: '어드레스 (준비 자세)', k: 'ball', t: '공과 몸의 거리', tip: '팔이 자연스럽게 내려오는 위치에 공을 둬요. 팔이 쭉 뻗거나 몸에 너무 붙지 않게 해요.' },
+      { g: '어드레스 (준비 자세)', k: 'weight', t: '체중 배분', tip: '양발에 고르게(50:50) 두고, 발바닥 중간쯤에 체중을 실어요.' },
+      { g: '스윙', k: 'back', t: '백스윙 크기', tip: '파크골프는 작게 해도 충분해요. 어깨 높이를 넘지 않는 작은 진자 동작이 일정해요.' },
+      { g: '스윙', k: 'tempo', t: '리듬(템포)', tip: '올릴 때와 내릴 때 속도가 일정하고 부드럽게, 급하게 때리지 않아요.' },
+      { g: '스윙', k: 'head', t: '머리·몸 고정', tip: '스윙 중 머리와 몸통이 좌우·위아래로 흔들리지 않아요.' },
+      { g: '스윙', k: 'arms', t: '팔·어깨로 치기', tip: '손목을 꺾어 치기보다 어깨와 팔이 함께 움직이는 진자 스윙이 거리 조절에 좋아요.' },
+      { g: '임팩트·마무리', k: 'eye', t: '임팩트 때 시선', tip: '공이 맞은 뒤에도 공이 있던 자리를 잠깐 보고 있어요.' },
+      { g: '임팩트·마무리', k: 'follow', t: '팔로스루(보내는 동작)', tip: '헤드가 목표 방향으로 낮고 길게 나가요. 임팩트에서 멈추지 않아요.' },
+      { g: '임팩트·마무리', k: 'balance', t: '마무리 균형', tip: '공이 멈출 때까지 흔들리지 않고 서 있어요.' }
+    ];
+    const SW_LABEL = ['고치기', '애매해요', '좋아요'];
+    const SW_DRILL = {
+      grip: '공 없이 양손을 붙여 잡는 위치를 사진으로 찍어 확인하고, 매 샷 같은 자리를 잡는 연습을 해요.',
+      stance: '거울이나 영상 앞에서 어깨너비 스탠스와 무릎 각도를 10번 반복해 몸에 익혀요.',
+      ball: '클럽을 잡고 팔을 자연스럽게 늘어뜨린 뒤, 그 아래에 공을 두는 습관을 들여요. 바닥에 표시를 해 두면 좋아요.',
+      weight: '스윙 전에 양발에 번갈아 체중을 실었다가 가운데로 돌아오는 동작을 3번 하고 시작해요.',
+      back: '백스윙을 평소의 반으로 줄여 10번, 매번 같은 크기로 치는 연습을 해요.',
+      tempo: '마음속으로 "하나-둘"에 올리고 내리며, 같은 박자로 20번 쳐요.',
+      head: '머리 위에 모자를 얹은 느낌으로 임팩트가 끝날 때까지 머리를 고정하는 연습을 해요.',
+      arms: '손목을 고정하고 어깨로 시계추처럼 흔드는 연습 스윙을 20번 해요.',
+      eye: '공이 있던 자리를 1초 동안 바라본 뒤 고개를 드는 연습을 해요.',
+      follow: '임팩트 뒤 헤드를 목표선을 따라 낮고 길게 내보내고 2초 멈추는 연습을 해요.',
+      balance: '공이 멈출 때까지 마무리 자세를 유지하는 연습을 해요.'
+    };
+    function swSpark(vals) {
+      if (vals.length < 2) return '';
+      const W = 300, H = 64, P = 8;
+      const x = i => P + i * (W - 2 * P) / (vals.length - 1);
+      const y = v => H - P - (v / 100) * (H - 2 * P);
+      const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const dots = vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="currentColor"/>`).join('');
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-16 text-emerald-600" role="img" aria-label="점수 추이"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2"/>${dots}</svg>`;
+    }
+    function swInsightHtml() {
+      if (!SWINGS.length) return '<p class="text-xs text-slate-400 text-center py-2">체크를 저장하면 점수 추이와 연습 과제가 여기에 나와요.</p>';
+      const chrono = SWINGS.slice(0, 10).reverse();
+      const scores = chrono.map(r => swScore(r.ratings));
+      const last = scores[scores.length - 1];
+      let delta = '';
+      if (scores.length >= 2) {
+        const d = last - scores[scores.length - 2];
+        delta = `<span class="text-xs font-semibold ${d > 0 ? 'text-emerald-700' : d < 0 ? 'text-rose-600' : 'text-slate-500'}">지난번보다 ${d > 0 ? '+' : ''}${d}점</span>`;
+      }
+      let html = `<div><div class="flex items-baseline justify-between"><span class="text-xs text-slate-500">최근 ${scores.length}회</span><span class="text-sm font-bold text-slate-800">${last}점 ${delta}</span></div>${swSpark(scores) || '<p class="text-[11px] text-slate-400">2회 이상 저장하면 그래프가 그려져요.</p>'}</div>`;
+
+      // 좋아진 항목 (최근 vs 직전)
+      if (SWINGS.length >= 2) {
+        const a = SWINGS[0].ratings, b = SWINGS[1].ratings;
+        const up = SWING_ITEMS.filter(i => i.k in a && i.k in b && a[i.k] > b[i.k]).map(i => i.t);
+        const down = SWING_ITEMS.filter(i => i.k in a && i.k in b && a[i.k] < b[i.k]).map(i => i.t);
+        if (up.length) html += `<div class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2">👍 좋아진 항목: ${esc(up.join(', '))}</div>`;
+        if (down.length) html += `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2">⚠️ 나빠진 항목: ${esc(down.join(', '))}</div>`;
+      }
+
+      // 이번 달 연습 과제 (최근 30일, 없으면 최근 5회)
+      const cutoff = toISO(new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - 30));
+      let pool = SWINGS.filter(r => r.date >= cutoff);
+      if (!pool.length) pool = SWINGS.slice(0, 5);
+      const stats = SWING_ITEMS.map(i => {
+        const v = pool.map(r => r.ratings[i.k]).filter(x => x === 0 || x === 1 || x === 2);
+        return { i, n: v.length, avg: v.length ? v.reduce((p, q) => p + q, 0) / v.length : null };
+      }).filter(x => x.n > 0 && x.avg < 1.6).sort((p, q) => p.avg - q.avg).slice(0, 3);
+      if (!stats.length) {
+        html += '<div class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2">이번 달엔 눈에 띄게 걸리는 항목이 없어요. 지금 자세를 꾸준히 유지해 보세요.</div>';
+      } else {
+        html += `<div class="space-y-2"><div class="text-xs font-bold text-slate-700">🎯 이번 달 연습 과제 <span class="font-normal text-slate-400">(최근 ${pool.length}회 기준)</span></div>${stats.map((x, idx) => `
+          <div class="border border-slate-100 rounded-lg px-3 py-2">
+            <div class="text-sm font-semibold text-slate-800">${idx + 1}. ${esc(x.i.t)} <span class="text-[11px] font-normal text-slate-400">평균 ${Math.round(x.avg / 2 * 100)}점</span></div>
+            <div class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${esc(SW_DRILL[x.i.k] || x.i.tip)}</div>
+          </div>`).join('')}</div>`;
+      }
+      return html;
+    }
+    function cleanSwings(raw) {
+      if (!Array.isArray(raw)) return [];
+      const keys = SWING_ITEMS.map(i => i.k);
+      return raw.map(r => {
+        if (!r || typeof r !== 'object') return null;
+        const ratings = {};
+        keys.forEach(k => { const v = r.ratings && Number(r.ratings[k]); if (v === 0 || v === 1 || v === 2) ratings[k] = v; });
+        if (!Object.keys(ratings).length) return null;
+        const id = /^sw-[a-z0-9]{4,24}$/.test(String(r.id)) ? String(r.id) : 'sw-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        return { id, date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : toISO(TODAY), ratings, memo: String(r.memo == null ? '' : r.memo).slice(0, 200) };
+      }).filter(Boolean).slice(0, 100);
+    }
+    let SWINGS = cleanSwings(loadStorage('pg_swings', []));
+    let swDraft = {};
+    const swScore = r => {
+      const v = Object.values(r);
+      return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / (v.length * 2) * 100) : null;
+    };
+    function swSummary(ratings, memo, date) {
+      const rows = SWING_ITEMS.filter(i => i.k in ratings).map(i => `- ${i.t}: ${SW_LABEL[ratings[i.k]]}`);
+      const sc = swScore(ratings);
+      return `[파크골프 스윙 셀프 체크 · ${date}]\n점수 ${sc}%\n${rows.join('\n')}${memo ? '\n메모: ' + memo : ''}`;
+    }
+    function renderSwing() {
+      const box = document.getElementById('sw-checklist');
+      if (!box) return;
+      let lastG = '';
+      box.innerHTML = SWING_ITEMS.map(i => {
+        const head = i.g !== lastG ? `<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider pt-1">${esc(i.g)}</div>` : '';
+        lastG = i.g;
+        const cur = swDraft[i.k];
+        const btn = v => {
+          const on = cur === v;
+          const col = v === 2 ? 'bg-emerald-600 text-white border-emerald-600' : v === 1 ? 'bg-amber-400 text-white border-amber-400' : 'bg-rose-500 text-white border-rose-500';
+          return `<button type="button" data-sw-rate-item="${i.k}" data-v="${v}" aria-pressed="${on}" class="flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold border ${on ? col : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${SW_LABEL[v]}</button>`;
+        };
+        const tip = (cur === 0 || cur === 1) ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5 mt-1.5 leading-relaxed">${esc(i.tip)}</p>` : '';
+        return `${head}<div><div class="text-sm font-semibold text-slate-800 mb-1">${esc(i.t)}</div><div class="flex gap-1.5">${btn(2)}${btn(1)}${btn(0)}</div>${tip}</div>`;
+      }).join('');
+      const sc = swScore(swDraft);
+      document.getElementById('sw-score').textContent = sc == null ? '-' : sc + '점';
+      document.getElementById('sw-hist-count').textContent = SWINGS.length + '회';
+      const ins = document.getElementById('sw-insight');
+      if (ins) ins.innerHTML = swInsightHtml();
+      const h = document.getElementById('sw-history');
+      if (!SWINGS.length) { h.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">아직 저장한 체크가 없어요.</p>'; }
+      else {
+        h.innerHTML = SWINGS.map(r => {
+          const weak = SWING_ITEMS.filter(i => r.ratings[i.k] === 0).map(i => i.t);
+          return `<div class="border border-slate-100 rounded-lg px-3 py-2 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-slate-800">${esc(r.date)} · <span class="text-emerald-700">${swScore(r.ratings)}점</span></div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${weak.length ? '고칠 점: ' + esc(weak.join(', ')) : '고칠 점 없음'}</div>
+              ${r.memo ? `<div class="text-[11px] text-slate-400 mt-0.5 break-words">${esc(r.memo)}</div>` : ''}
+            </div>
+            <button type="button" data-sw-del="${esc(r.id)}" class="text-[11px] font-semibold text-rose-600 underline underline-offset-2 shrink-0">삭제</button>
+          </div>`;
+        }).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setupSwingFeature() {
+      const media = { a: null, b: null };
+      const urls = { a: null, b: null };
+      const seek = document.getElementById('sw-seek');
+      const playBtn = document.getElementById('sw-play');
+      const vids = () => ['a', 'b'].map(k => media[k]).filter(m => m && m.tagName === 'VIDEO');
+      let rate = 1;
+      const setRateUI = () => document.querySelectorAll('.sw-rate').forEach(b => {
+        const on = Number(b.dataset.swRate) === rate;
+        b.className = 'sw-rate px-2.5 py-1 rounded-full border font-semibold ' + (on ? 'bg-slate-900 text-white border-slate-900' : 'border-slate-200 text-slate-600');
+      });
+      setRateUI();
+
+      function load(k, file) {
+        if (!file) return;
+        const view = document.getElementById('sw-view-' + k);
+        if (urls[k]) URL.revokeObjectURL(urls[k]);
+        urls[k] = URL.createObjectURL(file);
+        view.innerHTML = '';
+        let el;
+        if (/^video\//.test(file.type)) {
+          el = document.createElement('video');
+          el.playsInline = true; el.muted = true; el.preload = 'metadata'; el.controls = false;
+          el.playbackRate = rate;
+          el.addEventListener('timeupdate', syncSeek);
+          el.addEventListener('ended', () => { playBtn.textContent = '▶ 재생'; });
+        } else if (/^image\//.test(file.type)) {
+          el = document.createElement('img');
+        } else { view.textContent = '영상이나 사진 파일만 열 수 있어요.'; media[k] = null; return; }
+        el.src = urls[k];
+        el.className = 'w-full max-h-[50vh] object-contain';
+        view.appendChild(el);
+        media[k] = el;
+      }
+      function syncSeek() {
+        const a = media.a && media.a.tagName === 'VIDEO' ? media.a : vids()[0];
+        if (a && a.duration) seek.value = Math.round(a.currentTime / a.duration * 1000);
+      }
+      document.getElementById('sw-file-a').addEventListener('change', e => { load('a', e.target.files[0]); });
+      document.getElementById('sw-file-b').addEventListener('change', e => { load('b', e.target.files[0]); });
+      seek.addEventListener('input', () => {
+        vids().forEach(v => { if (v.duration) { v.pause(); v.currentTime = v.duration * seek.value / 1000; } });
+        playBtn.textContent = '▶ 재생';
+      });
+      playBtn.addEventListener('click', () => {
+        const vs = vids();
+        if (!vs.length) { showToast('먼저 영상을 골라 주세요.', 'info'); return; }
+        if (vs.some(v => !v.paused)) { vs.forEach(v => v.pause()); playBtn.textContent = '▶ 재생'; return; }
+        vs.forEach(v => { v.playbackRate = rate; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+        playBtn.textContent = '⏸ 멈춤';
+      });
+      document.getElementById('sw-home').addEventListener('click', () => { vids().forEach(v => { v.pause(); v.currentTime = 0; }); seek.value = 0; playBtn.textContent = '▶ 재생'; });
+      const step = d => { vids().forEach(v => { v.pause(); v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + d)); }); playBtn.textContent = '▶ 재생'; };
+      document.getElementById('sw-back').addEventListener('click', () => step(-1 / 30));
+      document.getElementById('sw-fwd').addEventListener('click', () => step(1 / 30));
+      document.querySelectorAll('.sw-rate').forEach(b => b.addEventListener('click', () => {
+        rate = Number(b.dataset.swRate); vids().forEach(v => { v.playbackRate = rate; }); setRateUI();
+      }));
+      document.querySelectorAll('[data-sw-grab]').forEach(b => b.addEventListener('click', () => {
+        const el = media[b.dataset.swGrab];
+        if (!el || el.tagName !== 'VIDEO' || !el.videoWidth) { showToast('영상을 고르고 원하는 장면에서 눌러 주세요.', 'info'); return; }
+        const cv = document.createElement('canvas');
+        cv.width = el.videoWidth; cv.height = el.videoHeight;
+        cv.getContext('2d').drawImage(el, 0, 0);
+        cv.toBlob(blob => {
+          if (!blob) { showToast('장면을 저장하지 못했어요.', 'error'); return; }
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = u; a.download = `swing-${b.dataset.swGrab}-${Math.round(el.currentTime * 100) / 100}s.jpg`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 1500);
+          showToast('장면을 사진으로 저장했어요.');
+        }, 'image/jpeg', 0.92);
+      }));
+
+      document.getElementById('sw-checklist').addEventListener('click', e => {
+        const b = e.target.closest('[data-sw-rate-item]');
+        if (!b) return;
+        swDraft[b.dataset.swRateItem] = Number(b.dataset.v);
+        renderSwing();
+      });
+      document.getElementById('sw-save').addEventListener('click', () => {
+        if (!Object.keys(swDraft).length) { showToast('체크할 항목을 하나 이상 골라 주세요.', 'error'); return; }
+        const rec = cleanSwings([{ ratings: swDraft, memo: document.getElementById('sw-memo').value, date: toISO(new Date()) }])[0];
+        SWINGS = [rec, ...SWINGS].slice(0, 100);
+        saveStorage('pg_swings', SWINGS);
+        swDraft = {}; document.getElementById('sw-memo').value = '';
+        renderSwing();
+        showToast('스윙 체크를 저장했어요.');
+      });
+      document.getElementById('sw-reset').addEventListener('click', () => { swDraft = {}; document.getElementById('sw-memo').value = ''; renderSwing(); });
+      document.getElementById('sw-copy').addEventListener('click', () => {
+        if (!Object.keys(swDraft).length) { showToast('체크할 항목을 하나 이상 골라 주세요.', 'error'); return; }
+        const txt = swSummary(swDraft, document.getElementById('sw-memo').value.trim(), toISO(new Date()));
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('복사했어요. 영상·사진과 함께 보내 주세요.')).catch(() => showToast('복사에 실패했어요.', 'error'));
+        else showToast('이 브라우저에서는 복사를 지원하지 않아요.', 'error');
+      });
+      document.getElementById('sw-history').addEventListener('click', e => {
+        const b = e.target.closest('[data-sw-del]');
+        if (!b) return;
+        if (!window.confirm('이 기록을 삭제할까요?')) return;
+        SWINGS = SWINGS.filter(r => r.id !== b.dataset.swDel);
+        saveStorage('pg_swings', SWINGS);
+        renderSwing();
+      });
+      renderSwing();
+    }
+
+
+    // ---- 결과 카드 이미지 ------------------------------------------------
+    const CARD_FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    const CARD_THEMES = {
+      green: { a: '#065f46', b: '#059669', c: '#34d399', accent: '#059669', tile: 'rgba(255,255,255,0.16)' },
+      blue: { a: '#1e3a8a', b: '#2563eb', c: '#60a5fa', accent: '#2563eb', tile: 'rgba(255,255,255,0.16)' },
+      dark: { a: '#020617', b: '#0f172a', c: '#1e293b', accent: '#10b981', tile: 'rgba(255,255,255,0.08)' }
+    };
+    const isDefName = n => !n || /^동반자\s*\d$/.test(String(n).trim()) || String(n).trim() === '나';
+    function cardData(hideNames) {
+      const n = state.scHoles;
+      const par = state.scPars.slice(0, n).reduce((a, b) => a + b, 0);
+      const rows = [];
+      for (let p = 0; p < 4; p++) {
+        const sum = state.scScores[p].slice(0, n).reduce((a, b) => a + b, 0);
+        const name = (state.scPlayers[p] || '').trim();
+        if (p === 0 || !isDefName(name) || sum !== par) rows.push({ p, name: name || (p === 0 ? '나' : `동반자 ${p}`), sum, diff: sum - par });
+      }
+      let k = 0;
+      rows.forEach(r => { if (hideNames && r.p !== 0) r.name = `동반자 ${++k}`; });
+      rows.forEach(r => { r.rank = 1 + rows.filter(o => o.sum < r.sum).length; });
+      rows.sort((a, b) => a.sum - b.sum || a.p - b.p);
+      const mine = state.scScores[0].slice(0, n), pars = state.scPars.slice(0, n);
+      const cnt = { under: 0, par: 0, over: 0 };
+      let best = null;
+      mine.forEach((v, i) => {
+        const d = v - pars[i];
+        if (d < 0) cnt.under++; else if (d === 0) cnt.par++; else cnt.over++;
+        if (d <= 0 && v > 0 && (!best || d < best.d)) best = { h: i + 1, d, v };
+      });
+      let bestLabel = '';
+      if (best) bestLabel = best.v === 1 ? `베스트 홀 · ${best.h}번 홀 홀인원` : `베스트 홀 · ${best.h}번 홀 ${best.d < 0 ? (best.d === -1 ? '버디' : best.d + '타') : '파'}`;
+      return { course: currentScCourse() || '파크골프장', date: (document.getElementById('sc-date').value || toISO(TODAY)).replace(/-/g, '.'), holes: n, par, rows, cnt, bestLabel };
+    }
+    function wrapLines(ctx, text, maxW, maxLines) {
+      const words = String(text).split(/(\s+)/); const lines = []; let cur = '';
+      const push = () => { if (cur.trim()) lines.push(cur.trim()); cur = ''; };
+      for (const w of words) {
+        if (ctx.measureText(cur + w).width <= maxW) { cur += w; continue; }
+        if (cur.trim()) push();
+        if (ctx.measureText(w).width <= maxW) { cur = w.trimStart(); continue; }
+        for (const ch of w) { if (ctx.measureText(cur + ch).width > maxW) push(); cur += ch; }
+      }
+      push();
+      if (lines.length > maxLines) { const out = lines.slice(0, maxLines); out[maxLines - 1] = out[maxLines - 1].replace(/.{0,1}$/, '…'); return out; }
+      return lines;
+    }
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    function fmtDiff0(d) { return d === 0 ? 'E' : (d > 0 ? '+' + d : String(d)); }
+    function drawCard(canvas, opt) {
+      const th = CARD_THEMES[opt.theme] || CARD_THEMES.green;
+      const W = 1080, H = opt.size === 'square' ? 1080 : 1350;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+      const d = cardData(opt.hide);
+      const extra = H - 1080;
+      const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
+      g.addColorStop(0, th.a); g.addColorStop(0.55, th.b); g.addColorStop(1, th.c);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      ctx.beginPath(); ctx.arc(W - 40, 40, 300, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(60, H - 40, 320, 0, Math.PI * 2); ctx.fill();
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
+      let y = 100;
+      ctx.globalAlpha = 0.85; ctx.font = `600 32px ${CARD_FONT}`; ctx.fillText('오늘도 나이스샷', 80, y); ctx.globalAlpha = 1;
+      y += 28;
+      ctx.font = `800 62px ${CARD_FONT}`;
+      const tl = wrapLines(ctx, d.course, W - 160, 2);
+      tl.forEach(l => { y += 74; ctx.fillText(l, 80, y); });
+      y += 52;
+      ctx.globalAlpha = 0.85; ctx.font = `500 29px ${CARD_FONT}`;
+      ctx.fillText(`${d.date} · ${d.holes}홀 · 기준타 ${d.par}`, 80, y); ctx.globalAlpha = 1;
+      y += 40 + extra * 0.3;
+      const rowH = d.rows.length > 3 ? 84 : 94;
+      const cardH = d.rows.length * rowH + 56;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+      ctx.fillStyle = opt.theme === 'dark' ? '#f8fafc' : '#ffffff'; rr(ctx, 80, y, W - 160, cardH, 36); ctx.fill(); ctx.restore();
+      d.rows.forEach((r, i) => {
+        const cy = y + 28 + i * rowH + rowH / 2;
+        const first = r.rank === 1;
+        ctx.fillStyle = first ? th.accent : '#e2e8f0';
+        ctx.beginPath(); ctx.arc(140, cy, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = first ? '#fff' : '#475569'; ctx.font = `800 28px ${CARD_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(r.rank), 140, cy + 1);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a'; ctx.font = `${first ? 800 : 600} ${first ? 42 : 38}px ${CARD_FONT}`;
+        let nm = r.name; while (ctx.measureText(nm).width > 400 && nm.length > 1) nm = nm.slice(0, -1);
+        ctx.fillText(nm === r.name ? nm : nm + '…', 190, cy + 1);
+        ctx.textAlign = 'right';
+        const dtxt = `(${fmtDiff0(r.diff)})`;
+        ctx.font = `600 30px ${CARD_FONT}`; ctx.fillStyle = '#64748b'; ctx.fillText(dtxt, W - 130, cy + 3);
+        const dw = ctx.measureText(dtxt).width;
+        ctx.font = `800 ${first ? 46 : 40}px ${CARD_FONT}`; ctx.fillStyle = first ? th.accent : '#0f172a'; ctx.fillText(`${r.sum}타`, W - 130 - dw - 14, cy + 1);
+        if (i < d.rows.length - 1) { ctx.fillStyle = '#f1f5f9'; ctx.fillRect(120, cy + rowH / 2, W - 240, 2); }
+      });
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      y += cardH + 40 + extra * 0.25;
+      const boxes = [['버디 이하', d.cnt.under], ['파', d.cnt.par], ['보기 이상', d.cnt.over]];
+      const bw = (W - 160 - 40) / 3;
+      boxes.forEach(([lab, v], i) => {
+        const bx = 80 + i * (bw + 20);
+        ctx.fillStyle = th.tile; rr(ctx, bx, y, bw, 150, 28); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.85; ctx.font = `500 26px ${CARD_FONT}`; ctx.fillText(lab, bx + 30, y + 52); ctx.globalAlpha = 1;
+        ctx.font = `800 54px ${CARD_FONT}`; ctx.fillText(`${v}개`, bx + 30, y + 118);
+      });
+      ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.8; ctx.font = `500 26px ${CARD_FONT}`;
+      ctx.fillText('세양청구 오늘도 나이스샷', 80, H - 60);
+      if (d.bestLabel) { ctx.textAlign = 'right'; ctx.fillText(d.bestLabel, W - 80, H - 60); }
+      ctx.globalAlpha = 1; ctx.textAlign = 'left';
+      return true;
+    }
+    function setupCardFeature() {
+      const modal = document.getElementById('card-modal');
+      const cv = document.getElementById('card-canvas');
+      const opt = () => ({ theme: document.getElementById('card-theme').value, size: document.getElementById('card-size').value, hide: document.getElementById('card-hide').checked });
+      const redraw = () => { if (!drawCard(cv, opt())) showToast('이 브라우저에서는 이미지를 만들 수 없어요.', 'error'); };
+      const blobOf = () => new Promise(res => cv.toBlob(b => res(b), 'image/png'));
+      document.getElementById('btn-sc-card').addEventListener('click', () => {
+        modal.classList.remove('hidden'); redraw(); if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('card-close').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+      ['card-theme', 'card-size', 'card-hide'].forEach(id => document.getElementById(id).addEventListener('change', redraw));
+      const download = blob => {
+        const u = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = u; a.download = `nice-shot-${toISO(TODAY)}.png`; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 1500);
+      };
+      document.getElementById('card-save').addEventListener('click', async () => {
+        const b = await blobOf(); if (!b) { showToast('이미지를 만들지 못했어요.', 'error'); return; }
+        download(b); showToast('이미지를 저장했어요.');
+      });
+      document.getElementById('card-share').addEventListener('click', async () => {
+        const b = await blobOf(); if (!b) { showToast('이미지를 만들지 못했어요.', 'error'); return; }
+        const file = new File([b], `nice-shot-${toISO(TODAY)}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: '오늘도 나이스샷' }); } catch (e) { /* 취소 */ }
+        } else { download(b); showToast('공유가 지원되지 않아 이미지로 저장했어요.', 'info'); }
+      });
+    }
+
+    // ---- GPS 거리 재기 ---------------------------------------------------
+    const DIST_TAGS = ['티샷', '어프로치', '퍼팅', '기타'];
+    function cleanDists(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map(r => {
+        if (!r || typeof r !== 'object') return null;
+        const m = Number(r.m);
+        if (!Number.isFinite(m) || m <= 0 || m > 1000) return null;
+        const acc = Number(r.acc);
+        const hole = Math.round(Number(r.hole));
+        return {
+          id: /^gd-[a-z0-9]{4,24}$/.test(String(r.id)) ? String(r.id) : 'gd-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : toISO(TODAY),
+          m: Math.round(m * 10) / 10, acc: Number.isFinite(acc) && acc >= 0 ? Math.round(acc) : null,
+          tag: DIST_TAGS.includes(r.tag) ? r.tag : '기타', hole: (hole >= 1 && hole <= 18) ? hole : null
+        };
+      }).filter(Boolean).slice(0, 100);
+    }
+    let DISTS = cleanDists(loadStorage('pg_dists', []));
+    function getBestFix(ms) {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) { reject({ code: -1 }); return; }
+        let best = null, done = false, wid = null, timer = null;
+        const stop = () => { if (wid != null) navigator.geolocation.clearWatch(wid); clearTimeout(timer); };
+        const fin = () => { if (done) return; done = true; stop(); best ? resolve(best) : reject({ code: 3 }); };
+        timer = setTimeout(fin, ms);
+        wid = navigator.geolocation.watchPosition(p => {
+          const f = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy };
+          if (!best || f.acc < best.acc) best = f;
+          if (f.acc <= 4) fin();
+        }, e => { if (done) return; if (best) fin(); else { done = true; stop(); reject(e); } },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: ms });
+        if (done) stop();
+      });
+    }
+    function gpsErrMsg(e) {
+      if (e && e.code === 1) return '위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치를 허용해 주세요.';
+      if (e && e.code === -1) return '이 브라우저에서는 위치 기능을 쓸 수 없어요.';
+      return '위치를 잡지 못했어요. 하늘이 트인 곳에서 다시 눌러 주세요.';
+    }
+    function renderDist() {
+      const sum = document.getElementById('gps-summary'), h = document.getElementById('gps-history');
+      if (!sum) return;
+      const by = {};
+      DISTS.forEach(r => { const o = by[r.tag] || (by[r.tag] = { n: 0, sum: 0, max: 0 }); o.n++; o.sum += r.m; if (r.m > o.max) o.max = r.m; });
+      const tags = DIST_TAGS.filter(t => by[t]);
+      sum.innerHTML = tags.map(t => `<div class="p-3 rounded-xl border border-slate-100 bg-slate-50"><span class="text-[11px] text-slate-500 block">${esc(t)} (${by[t].n}회)</span><strong class="text-base font-bold text-slate-900 block">평균 ${Math.round(by[t].sum / by[t].n)}m</strong><span class="text-[11px] text-slate-400">최고 ${Math.round(by[t].max)}m</span></div>`).join('');
+      h.innerHTML = DISTS.length ? DISTS.slice(0, 20).map(r => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-lg px-3 py-2 text-xs"><span class="text-slate-700"><strong>${esc(r.m)}m</strong> · ${esc(r.tag)}${r.hole ? ' · ' + esc(r.hole) + '번 홀' : ''} <span class="text-slate-400">${esc(r.date)}${r.acc != null ? ' · ±' + esc(r.acc) + 'm' : ''}</span></span><button type="button" data-del-dist="${esc(r.id)}" class="text-rose-600 font-semibold underline underline-offset-2">삭제</button></div>`).join('') : '<p class="text-xs text-slate-400 text-center py-2">저장한 거리 기록이 없어요.</p>';
+    }
+    function setupGpsFeature() {
+      const $g = id => document.getElementById(id);
+      const status = $g('gps-status'), bStart = $g('gps-start'), bEnd = $g('gps-end'), res = $g('gps-result');
+      $g('gps-tag').innerHTML = DIST_TAGS.map(t => `<option value="${t}">${t}</option>`).join('');
+      let startFix = null, lastM = null, lastAcc = null, busy = false;
+      const reset = () => { startFix = null; lastM = null; bEnd.disabled = true; res.classList.add('hidden'); status.textContent = '공이 있는 자리에 서서 "여기서 시작"을 눌러 주세요.'; };
+      bStart.addEventListener('click', async () => {
+        if (busy) return; busy = true; bStart.disabled = true; res.classList.add('hidden');
+        status.textContent = '위치를 잡는 중… (최대 5초, 가만히 서 계세요)';
+        try {
+          startFix = await getBestFix(5000);
+          bEnd.disabled = false;
+          status.textContent = `시작 위치를 저장했어요 (오차 약 ±${Math.round(startFix.acc)}m). 공이 멈춘 곳까지 걸어가서 "여기서 끝"을 눌러 주세요.`;
+        } catch (e) { startFix = null; bEnd.disabled = true; status.textContent = gpsErrMsg(e); }
+        busy = false; bStart.disabled = false;
+      });
+      bEnd.addEventListener('click', async () => {
+        if (busy || !startFix) return; busy = true; bEnd.disabled = true;
+        status.textContent = '위치를 잡는 중… (최대 5초, 가만히 서 계세요)';
+        try {
+          const end = await getBestFix(5000);
+          const m = haversineKm(startFix.lat, startFix.lon, end.lat, end.lon) * 1000;
+          lastM = m; lastAcc = Math.sqrt(startFix.acc * startFix.acc + end.acc * end.acc);
+          $g('gps-dist').textContent = (m >= 100 ? Math.round(m) : m.toFixed(1)) + ' m';
+          $g('gps-acc').textContent = `오차 약 ±${Math.round(lastAcc)}m (GPS 정확도 기준)`;
+          const warn = $g('gps-warn');
+          if (lastAcc > 20) { warn.textContent = '신호가 약해서 오차가 커요. 하늘이 트인 곳에서 다시 재 보세요.'; warn.classList.remove('hidden'); }
+          else if (m < lastAcc * 2) { warn.textContent = '재는 거리에 비해 오차가 커서 참고용으로만 봐 주세요.'; warn.classList.remove('hidden'); }
+          else warn.classList.add('hidden');
+          res.classList.remove('hidden');
+          status.textContent = '측정이 끝났어요. 저장하거나 다시 재 보세요.';
+        } catch (e) { status.textContent = gpsErrMsg(e); bEnd.disabled = false; }
+        busy = false;
+      });
+      $g('gps-reset').addEventListener('click', reset);
+      $g('gps-save').addEventListener('click', () => {
+        if (lastM == null) return;
+        const rec = cleanDists([{ m: lastM, acc: lastAcc, tag: $g('gps-tag').value, hole: $g('gps-hole').value, date: toISO(new Date()) }])[0];
+        if (!rec) { showToast('저장할 수 없는 거리예요.', 'error'); return; }
+        DISTS = [rec, ...DISTS].slice(0, 100);
+        saveStorage('pg_dists', DISTS);
+        $g('gps-hole').value = '';
+        renderDist(); showToast('거리를 저장했어요.');
+        reset();
+      });
+      $g('gps-history').addEventListener('click', e => {
+        const b = e.target.closest('[data-del-dist]'); if (!b) return;
+        DISTS = DISTS.filter(r => r.id !== b.dataset.delDist);
+        saveStorage('pg_dists', DISTS); renderDist();
+      });
+      renderDist();
     }
 
     function renderDatePills() {
@@ -964,9 +1940,10 @@
     }
 
     function renderKPIs() {
-      const openCount = state.courses.filter(c => !isCourseClosed(c, state.selectedDate)).length;
-      const largeCount = state.courses.filter(c => c.holes >= 36).length;
-      document.getElementById('kpi-total').textContent = state.courses.length;
+      const outdoor = state.courses.filter(c => !isScreen(c));
+      const openCount = outdoor.filter(c => !isCourseClosed(c, state.selectedDate)).length;
+      const largeCount = outdoor.filter(c => c.holes >= 36).length;
+      document.getElementById('kpi-total').textContent = outdoor.length;
       document.getElementById('kpi-open').textContent = openCount;
       document.getElementById('kpi-large').textContent = largeCount;
       document.getElementById('kpi-favorites').textContent = state.favorites.size;
@@ -1024,7 +2001,8 @@
       grid.innerHTML = list.map(c => {
         const closed = isCourseClosed(c, state.selectedDate);
         const isFav = state.favorites.has(c.id);
-        const statusBadge = closed
+        const isScr = isScreen(c);
+        const statusBadge = isScr ? SCREEN_STATUS_BADGE : closed
           ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">정기 휴장</span>'
           : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">운영일</span>';
         const distBadge = typeof c.distanceKm === 'number' && c.distanceKm < 900
@@ -1037,8 +2015,9 @@
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${esc(c.region)}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">${c.holes}홀</span>
+                  ${holesBadge(c, 'text-[11px]')}
                   ${statusBadge}
+                  ${isScr ? screenVerifyBadge(c) : verBadge(c)}
                   ${distBadge}
                   ${window.extBadges ? extBadges(c) : ''}
                 </div>
@@ -1070,6 +2049,7 @@
             </div>
 
             <div class="space-y-2 pt-2 border-t border-slate-100">
+              ${isScr ? screenNote(c) : verNote(c)}
               ${window.extCardActions ? extCardActions(c) : ''}
               <div class="flex items-center gap-2">
               <button type="button" data-detail="${esc(c.id)}" class="detail-btn flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
@@ -1079,10 +2059,10 @@
                 <i data-lucide="map" class="w-3 h-3"></i>
                 <span>지도</span>
               </a>
-              <a href="${safeUrl(c.reserveUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
+              ${(isScr && !c.reserveUrl) ? '' : `<a href="${safeUrl(c.reserveUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors inline-flex items-center gap-1">
                 <span>공식예약</span>
                 <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
+              </a>`}
             </div></div>
           </article>
         `;
@@ -1095,7 +2075,7 @@
       const c = state.courses.find(item => item.id === courseId);
       if (!c) return;
       const closed = isCourseClosed(c, state.selectedDate);
-      const statusBadge = closed
+      const statusBadge = isScreen(c) ? SCREEN_STATUS_BADGE : closed
         ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">정기 휴장</span>'
         : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">운영일</span>';
 
@@ -1107,7 +2087,7 @@
             <div>
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">${esc(c.region)}</span>
-                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700">${c.holes}홀</span>
+                ${holesBadge(c, 'text-xs')}
                 ${statusBadge}
               </div>
               <h2 class="text-xl font-bold text-slate-900">${esc(c.name)}</h2>
@@ -1127,18 +2107,19 @@
             <div><span class="text-slate-400 block text-xs">접수 방식</span><strong class="text-slate-800 mt-0.5 block">${esc(c.methodLabel)}</strong></div>
           </div>
 
+          ${isScreen(c) ? screenModalInfo(c) : verModal(c)}
           ${window.extModalExtras ? extModalExtras(c) : ''}
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
             ${window.extModalButtons ? extModalButtons(c) : ''}
             <a href="${safeUrl(c.mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50">
               <i data-lucide="map" class="w-3.5 h-3.5"></i>
-              <span>Google 지도 보기</span>
+              <span>${isScreen(c) ? '네이버 지도에서 검색' : 'Google 지도 보기'}</span>
             </a>
-            <a href="${safeUrl(c.reserveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
+            ${(isScreen(c) && !c.reserveUrl) ? '' : `<a href="${safeUrl(c.reserveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
               <span>공식 예약·안내 사이트</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+            </a>`}
           </div>
         </div>
       `;
@@ -1151,7 +2132,25 @@
     // Scorecard
     function populateScorecardCourses() {
       const sel = document.getElementById('sc-course');
-      sel.innerHTML = state.courses.map(c => `<option value="${esc(c.name)}">${esc(c.region)} · ${esc(c.name)}</option>`).join('');
+      const prev = sel.value;
+      const known = new Set(state.courses.map(c => c.name));
+      const mine = [];
+      state.rounds.forEach(r => { const n = r && String(r.course || '').trim(); if (n && !known.has(n) && !mine.includes(n)) mine.push(n); });
+      sel.innerHTML = state.courses.map(c => `<option value="${esc(c.name)}">${esc(c.region)} · ${esc(c.name)}</option>`).join('')
+        + (mine.length ? `<optgroup label="내가 입력한 구장">${mine.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>` : '')
+        + '<option value="__custom__">＋ 목록에 없는 구장 직접 입력</option>';
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      syncCourseCustom();
+    }
+    function syncCourseCustom() {
+      const sel = document.getElementById('sc-course'), inp = document.getElementById('sc-course-custom');
+      if (!sel || !inp) return;
+      inp.classList.toggle('hidden', sel.value !== '__custom__');
+    }
+    function currentScCourse() {
+      const v = document.getElementById('sc-course').value;
+      if (v !== '__custom__') return v;
+      return document.getElementById('sc-course-custom').value.trim().slice(0, 40);
     }
 
     function formatDiff(diff) {
@@ -1323,6 +2322,7 @@
     function renderAll() {
       updateKpiActive();
       renderDatePills();
+      renderKindPills();
       renderRegionPills();
       renderKPIs();
       renderCourses();
@@ -1353,12 +2353,14 @@
           document.getElementById('tab-scorecard').classList.toggle('hidden', state.activeTab !== 'scorecard');
           document.getElementById('tab-alerts').classList.toggle('hidden', state.activeTab !== 'alerts');
           document.getElementById('tab-club').classList.toggle('hidden', state.activeTab !== 'club');
+          document.getElementById('tab-swing').classList.toggle('hidden', state.activeTab !== 'swing');
           if (state.activeTab === 'directory' && leafletMap) {
             setTimeout(() => leafletMap.invalidateSize(), 100);
           }
           if (state.activeTab === 'scorecard') renderScorecard();
           if (state.activeTab === 'alerts') renderAlertsAndChecklist();
           if (state.activeTab === 'club' && window.renderClub) renderClub();
+          if (state.activeTab === 'swing') renderSwing();
         });
       });
 
@@ -1386,6 +2388,7 @@
           const key = btn.dataset.kpiFilter;
           const turnOff = state.statusFilter === key;
           state.statusFilter = turnOff ? 'all' : key;
+          state.kindFilter = 'all';
           // 카드의 숫자와 목록이 일치하도록 다른 조건은 초기화
           state.region = '전체';
           state.methodFilter = 'all';
@@ -1413,6 +2416,7 @@
 
       document.getElementById('btn-reset-filters').addEventListener('click', () => {
         state.region = '전체';
+        state.kindFilter = 'all';
         state.statusFilter = 'all';
         state.methodFilter = 'all';
         state.query = '';
@@ -1513,7 +2517,13 @@
         }
         renderScorecard();
       });
+      document.getElementById('sc-course').addEventListener('change', () => {
+        syncCourseCustom();
+        if (document.getElementById('sc-course').value === '__custom__') document.getElementById('sc-course-custom').focus();
+      });
       document.getElementById('btn-sc-save').addEventListener('click', () => {
+        const courseName = currentScCourse();
+        if (!courseName) { showToast('구장 이름을 입력해 주세요.', 'error'); document.getElementById('sc-course-custom').focus(); return; }
         let parSum = 0;
         let mySum = 0;
         for (let h = 0; h < state.scHoles; h++) {
@@ -1522,17 +2532,24 @@
         }
         state.rounds.unshift({
           id: 'rnd_' + Date.now(),
-          course: document.getElementById('sc-course').value,
+          course: courseName,
           date: document.getElementById('sc-date').value,
           holes: state.scHoles,
           myScore: mySum,
           diff: mySum - parSum,
           par: parSum,
+          hs: state.scScores[0].slice(0, state.scHoles),
+          hp: state.scPars.slice(0, state.scHoles),
           players: state.scPlayers.slice(),
           totals: [0, 1, 2, 3].map(p => state.scScores[p].slice(0, state.scHoles).reduce((a, b) => a + b, 0))
         });
         if (window.extAfterRoundSave) extAfterRoundSave();
         saveStorage('pg_rounds', state.rounds);
+        const _sel = document.getElementById('sc-course');
+        populateScorecardCourses();
+        if ([...document.getElementById('sc-course').options].some(o => o.value === courseName)) document.getElementById('sc-course').value = courseName;
+        document.getElementById('sc-course-custom').value = '';
+        syncCourseCustom();
         renderRoundHistory();
         showToast('라운딩 스코어가 기록장에 저장되었습니다.');
       });
@@ -1665,6 +2682,10 @@
       initMap();
       populateScorecardCourses();
       setupEvents();
+      setupScreenFeature();
+      setupSwingFeature();
+      setupCardFeature();
+      setupGpsFeature();
       renderAll();
       renderAlertsAndChecklist();
     });
@@ -1999,7 +3020,7 @@
       return { name: state.scPlayers[p] || `플레이어 ${p + 1}`, sum, diff: sum - par, p };
     });
     const best = Math.min(...rows.map(r => r.sum));
-    const course = $('sc-course').value || '파크골프장';
+    const course = currentScCourse() || '파크골프장';
     const date = $('sc-date').value || toISO(TODAY);
     const lines = rows.map(r => `${r.sum === best ? '🏆' : '▫️'} ${r.name}  ${r.sum}타 (${formatDiff(r.diff)})`);
     return `⛳ 오늘도 나이스샷!\n📍 ${course}\n📅 ${date} · ${n}홀 · 기준타 ${par}\n\n${lines.join('\n')}`;
@@ -2009,7 +3030,81 @@
   //  기록 통계
   // ---------------------------------------------------------------------
   let statsChart = null;
-  function renderStats() {
+  const cleanHoleArr = a => Array.isArray(a) ? a.map(Number).filter(n => Number.isFinite(n) && n >= 0 && n <= 30).slice(0, 18) : undefined;
+  function renderStats() { renderStatsBase(); renderStatsExtra(); }
+
+  function renderStatsExtra() {
+    const box = $('stats-extra');
+    if (!box) return;
+    const all = state.rounds.filter(r => r && typeof r.diff === 'number');
+    if (!all.length) { box.innerHTML = ''; return; }
+    const card = (title, sub, body) => `<div class="p-3 rounded-xl border border-slate-100 bg-white"><div class="text-sm font-bold text-slate-800">${title}</div>${sub ? `<div class="text-[11px] text-slate-400 mb-2">${sub}</div>` : '<div class="mb-2"></div>'}${body}</div>`;
+    let html = '';
+
+    // 홀별 분석
+    const rs = all.filter(r => Array.isArray(r.hs) && Array.isArray(r.hp) && r.hs.length > 0 && r.hs.length === r.hp.length);
+    if (!rs.length) {
+      html += card('홀별 분석', '', '<p class="text-xs text-slate-400">홀별 분석은 이번 업데이트 이후에 저장한 라운딩부터 보여요. 다음 라운딩부터 쌓여요.</p>');
+    } else {
+      const cnt = { under: 0, par: 0, bogey: 0, dbl: 0 };
+      const per = [];
+      rs.forEach(r => r.hs.forEach((v, i) => {
+        const d = v - r.hp[i];
+        if (d < 0) cnt.under++; else if (d === 0) cnt.par++; else if (d === 1) cnt.bogey++; else cnt.dbl++;
+        (per[i] = per[i] || []).push(d);
+      }));
+      const total = cnt.under + cnt.par + cnt.bogey + cnt.dbl;
+      const pc = n => Math.round(n / total * 100);
+      const seg = (n, cls, lab) => n ? `<div class="${cls}" style="width:${n / total * 100}%" title="${lab} ${n}홀"></div>` : '';
+      const legend = (cls, lab, n) => `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ${cls}"></span>${lab} ${pc(n)}%</span>`;
+      html += card('홀별 결과 분포', `${rs.length}라운드 · ${total}홀 기준`,
+        `<div class="flex h-3 rounded-full overflow-hidden bg-slate-100">${seg(cnt.under, 'bg-sky-500', '버디 이하')}${seg(cnt.par, 'bg-emerald-500', '파')}${seg(cnt.bogey, 'bg-amber-400', '보기')}${seg(cnt.dbl, 'bg-rose-500', '더블 이상')}</div>
+         <div class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px] text-slate-600">${legend('bg-sky-500', '버디 이하', cnt.under)}${legend('bg-emerald-500', '파', cnt.par)}${legend('bg-amber-400', '보기', cnt.bogey)}${legend('bg-rose-500', '더블 이상', cnt.dbl)}</div>`);
+
+      const avgs = per.map((a, i) => a ? { h: i + 1, n: a.length, avg: a.reduce((x, y) => x + y, 0) / a.length } : null).filter(Boolean);
+      const weak = avgs.filter(x => x.avg > 0).sort((a, b) => b.avg - a.avg).slice(0, 3);
+      const strong = avgs.filter(x => x.avg <= 0).sort((a, b) => a.avg - b.avg).slice(0, 3);
+      const f = v => (v > 0 ? '+' : '') + v.toFixed(1);
+      const chip = x => {
+        const cls = x.avg <= 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : x.avg < 1 ? 'bg-amber-50 text-amber-700 border-amber-100' : 'bg-rose-50 text-rose-700 border-rose-100';
+        return `<div class="px-2 py-1.5 rounded-lg border text-center ${cls}"><div class="text-[11px] font-bold">${x.h}번</div><div class="text-[11px]">${f(x.avg)}</div></div>`;
+      };
+      html += card('약한 홀 · 강한 홀', '홀 번호별 평균 (기준타 대비, 낮을수록 좋아요)',
+        `<div class="text-xs text-slate-700 space-y-1 mb-2">
+           <div>${weak.length ? '⚠️ 약한 홀: ' + weak.map(x => `<strong>${x.h}번</strong> (${f(x.avg)}, ${x.n}회)`).join(' · ') : '👍 기준타보다 많이 친 홀이 없어요'}</div>
+           <div>${strong.length ? '⭐ 강한 홀: ' + strong.map(x => `<strong>${x.h}번</strong> (${f(x.avg)})`).join(' · ') : ''}</div>
+         </div>
+         <div class="grid grid-cols-6 sm:grid-cols-9 gap-1.5">${avgs.map(chip).join('')}</div>
+         <p class="text-[11px] text-slate-400 mt-2">같은 번호 홀이라도 구장마다 코스가 달라요. 자주 가는 구장 기록이 쌓일수록 정확해져요.</p>`);
+    }
+
+    // 동반자 전적
+    const h2h = {};
+    all.forEach(r => {
+      if (!Array.isArray(r.players) || !Array.isArray(r.totals) || r.totals.length < 2) return;
+      const me = r.totals[0];
+      if (!Number.isFinite(me) || me <= 0) return;
+      for (let i = 1; i < r.players.length && i < r.totals.length; i++) {
+        const nm = String(r.players[i] || '').trim();
+        if (!nm || isDefaultName(nm)) continue;
+        const t = r.totals[i];
+        if (!Number.isFinite(t) || t <= 0) continue;
+        const o = h2h[nm] || (h2h[nm] = { n: 0, w: 0, l: 0, t: 0, gap: 0 });
+        o.n++; o.gap += me - t;
+        if (me < t) o.w++; else if (me > t) o.l++; else o.t++;
+      }
+    });
+    const names = Object.keys(h2h).sort((a, b) => h2h[b].n - h2h[a].n).slice(0, 6);
+    if (names.length) {
+      html += card('같이 친 분들과의 전적', '낮은 타수가 이겨요 · 이름을 저장한 동반자만 집계해요',
+        `<div class="space-y-1.5">${names.map(nm => {
+          const o = h2h[nm]; const g = o.gap / o.n;
+          return `<div class="flex items-center justify-between gap-2 text-xs"><strong class="text-slate-800 truncate">${esc(nm)}</strong><span class="text-slate-600 shrink-0">${o.n}회 · <span class="text-emerald-700 font-semibold">${o.w}승</span> <span class="text-slate-500">${o.t}무</span> <span class="text-rose-600 font-semibold">${o.l}패</span> · 평균 ${g > 0 ? '+' : ''}${g.toFixed(1)}타</span></div>`;
+        }).join('')}</div>`);
+    }
+    box.innerHTML = html;
+  }
+  function renderStatsBase() {
     const sum = $('stats-summary');
     if (!sum) return;
     const rs = state.rounds.filter(r => r && typeof r.diff === 'number');
@@ -2248,7 +3343,10 @@
       data: {
         favorites: [...state.favorites], rounds: state.rounds, checklist: state.checklist,
         players: X.players, companions: X.companions, memos: X.memos,
-        events: X.events, settle: X.settle, font: X.font
+        events: X.events, settle: X.settle, font: X.font,
+        customScreens: state.courses.filter(c => c.custom),
+        swings: SWINGS,
+        dists: DISTS
       }
     };
   }
@@ -2266,12 +3364,20 @@
         holes: Number(r.holes) || 9, myScore: Number(r.myScore) || 0, diff: Number(r.diff) || 0,
         par: Number(r.par) || undefined,
         players: Array.isArray(r.players) ? r.players.map(String).slice(0, 4) : undefined,
-        totals: Array.isArray(r.totals) ? r.totals.map(Number).slice(0, 4) : undefined
+        totals: Array.isArray(r.totals) ? r.totals.map(Number).slice(0, 4) : undefined,
+        hs: cleanHoleArr(r.hs), hp: cleanHoleArr(r.hp)
       }));
     }
     if (Array.isArray(d.checklist)) {
       state.checklist = d.checklist.filter(i => i && i.id).map(i => ({ id: String(i.id), text: String(i.text || ''), done: !!i.done }));
     }
+    if (Array.isArray(d.customScreens)) {
+      state.courses = [...state.courses.filter(c => !c.custom), ...d.customScreens.map(cleanScreen).filter(Boolean).slice(0, 50)];
+      saveCustomScreens();
+      populateScorecardCourses();
+    }
+    if (Array.isArray(d.dists)) { DISTS = cleanDists(d.dists); saveStorage('pg_dists', DISTS); renderDist(); }
+    if (Array.isArray(d.swings)) { SWINGS = cleanSwings(d.swings); saveStorage('pg_swings', SWINGS); renderSwing(); }
     X.players = d.players; X.companions = d.companions; X.memos = d.memos;
     X.events = d.events; X.settle = d.settle; X.font = Number(d.font) || 0;
     sanitize();
